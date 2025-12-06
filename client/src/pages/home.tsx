@@ -1,12 +1,13 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
-import { Gamepad2, Trophy, Users, Zap, Play, ArrowRight, Star } from "lucide-react";
+import { Gamepad2, Trophy, Users, Zap, Play, ArrowRight, Star, Crown, Check, Shield, Code } from "lucide-react";
 import heroBg from "@assets/generated_images/cyberpunk_gaming_hero_background.png";
 import logoIcon from "@assets/generated_images/jgames_logo_icon.png";
 import cardGameImg from "@assets/generated_images/cyberpunk_card_game_art.png";
+import creatorAvatar from "@assets/generated_images/thecreator_avatar.png";
 
 // Mock data for games
 const games = [
@@ -66,7 +67,7 @@ export default function Home() {
             <a href="#" className="hover:text-primary transition-colors">Games</a>
             <a href="#" className="hover:text-primary transition-colors">Community</a>
             <a href="#" className="hover:text-primary transition-colors">Tournaments</a>
-            <a href="#" className="hover:text-primary transition-colors">Support</a>
+            <a href="#" className="hover:text-primary transition-colors">Premium</a>
           </div>
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="sm" className="hidden sm:flex hover:text-primary hover:bg-primary/10">Log In</Button>
@@ -133,7 +134,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Stats/Social Proof - New Section */}
+      {/* Stats/Social Proof */}
       <section className="py-10 border-y border-white/5 bg-black/20 backdrop-blur-sm relative z-20 -mt-20">
         <div className="container mx-auto px-4">
           <div className="flex flex-wrap justify-center md:justify-between gap-8 text-center md:text-left">
@@ -211,25 +212,100 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 relative overflow-hidden">
+      {/* Premium Subscription Section */}
+      <section className="py-24 relative overflow-hidden border-y border-white/5">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,_var(--tw-gradient-stops))] from-primary/5 via-background to-background pointer-events-none" />
         <div className="container mx-auto px-4 relative z-10">
-          <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-card">
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20" />
-            <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=2000')] bg-cover bg-center opacity-10 mix-blend-overlay" />
-            
-            <div className="relative z-10 p-12 md:p-24 text-center">
-              <h2 className="text-4xl md:text-6xl font-display font-bold mb-6 text-white drop-shadow-lg">Ready to Level Up?</h2>
-              <p className="text-gray-300 max-w-xl mx-auto mb-10 text-xl leading-relaxed">
-                Join JGames today and get exclusive access to beta releases, premium tournaments, and a starter pack.
-              </p>
-              <Button size="lg" className="bg-white text-black hover:bg-gray-200 font-bold h-14 px-12 text-lg rounded-full shadow-[0_0_30px_rgba(255,255,255,0.3)]">
-                Create Free Account
-              </Button>
-              <p className="mt-6 text-sm text-muted-foreground">No credit card required • Cancel anytime</p>
-            </div>
+          <div className="text-center mb-16">
+             <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">JGAMES PREMIUM</h2>
+             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Unlock the full potential of the platform with exclusive perks and features.</p>
+          </div>
+
+          <div className="flex flex-col md:flex-row justify-center gap-8 max-w-5xl mx-auto">
+            {/* Monthly Plan */}
+            <Card className="flex-1 bg-card/30 border-white/10 hover:border-white/20 transition-all">
+              <CardHeader>
+                <CardTitle className="font-display text-2xl">Monthly Pass</CardTitle>
+                <CardDescription>Flexible gaming freedom</CardDescription>
+                <div className="mt-4">
+                  <span className="text-4xl font-bold text-white">$3.21</span>
+                  <span className="text-muted-foreground"> / month</span>
+                  <div className="text-xs text-muted-foreground mt-1">Tax included</div>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <ul className="space-y-3">
+                  <li className="flex items-center gap-2 text-sm"><Check className="h-4 w-4 text-primary" /> Zero ads</li>
+                  <li className="flex items-center gap-2 text-sm"><Check className="h-4 w-4 text-primary" /> Priority queue</li>
+                  <li className="flex items-center gap-2 text-sm"><Check className="h-4 w-4 text-primary" /> Exclusive skins</li>
+                  <li className="flex items-center gap-2 text-sm"><Check className="h-4 w-4 text-primary" /> 4K streaming</li>
+                </ul>
+              </CardContent>
+              <CardFooter>
+                <Button className="w-full bg-white/5 hover:bg-white/10 text-white">Choose Monthly</Button>
+              </CardFooter>
+            </Card>
+
+            {/* Yearly Plan - Highlighted */}
+            <Card className="flex-1 bg-gradient-to-b from-primary/10 to-card/50 border-primary/50 relative overflow-hidden transform md:-translate-y-4">
+              <div className="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-3 py-1 rounded-bl-lg">
+                BEST VALUE
+              </div>
+              <CardHeader>
+                <div className="flex items-center gap-2 mb-2">
+                  <Crown className="h-6 w-6 text-yellow-400 fill-current" />
+                  <CardTitle className="font-display text-2xl text-primary">Annual Elite</CardTitle>
+                </div>
+                <CardDescription>Maximum power, minimum cost</CardDescription>
+                <div className="mt-4">
+                  <span className="text-5xl font-bold text-white">$35.31</span>
+                  <span className="text-muted-foreground"> / year</span>
+                  <div className="text-xs text-muted-foreground mt-1">Tax included</div>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <ul className="space-y-3">
+                  <li className="flex items-center gap-2 text-sm font-medium"><Check className="h-4 w-4 text-secondary" /> All Monthly perks</li>
+                  <li className="flex items-center gap-2 text-sm font-medium"><Check className="h-4 w-4 text-secondary" /> Early access to betas</li>
+                  <li className="flex items-center gap-2 text-sm font-medium"><Check className="h-4 w-4 text-secondary" /> Elite tournament entry</li>
+                  <li className="flex items-center gap-2 text-sm font-medium"><Check className="h-4 w-4 text-secondary" /> Founder badge</li>
+                  <li className="flex items-center gap-2 text-sm font-medium"><Check className="h-4 w-4 text-secondary" /> 2 months free</li>
+                </ul>
+              </CardContent>
+              <CardFooter>
+                <Button className="w-full bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20">Subscribe Now</Button>
+              </CardFooter>
+            </Card>
           </div>
         </div>
+      </section>
+
+      {/* Creator Spotlight */}
+      <section className="py-20 bg-black relative">
+         <div className="container mx-auto px-4">
+           <div className="max-w-4xl mx-auto bg-gradient-to-r from-gray-900 to-black border border-white/10 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+              <div className="relative">
+                <div className="w-32 h-32 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-primary/50 shadow-[0_0_30px_rgba(124,58,237,0.4)]">
+                  <img src={creatorAvatar} alt="TheCreator" className="w-full h-full object-cover" />
+                </div>
+                <div className="absolute -bottom-3 -right-3 bg-secondary text-black font-bold px-3 py-1 rounded-full text-xs border-2 border-black flex items-center gap-1">
+                  <Code className="h-3 w-3" /> OWNER
+                </div>
+              </div>
+              
+              <div className="text-center md:text-left flex-1">
+                <h3 className="text-2xl md:text-3xl font-display font-bold text-white mb-2">TheCreator</h3>
+                <p className="text-primary font-medium mb-4">Lead Developer & Visionary</p>
+                <p className="text-gray-400 mb-6 leading-relaxed">
+                  "I built JGames with a single mission: to create a gaming ecosystem where skill is the only currency that matters. Welcome to the future."
+                </p>
+                <div className="flex items-center justify-center md:justify-start gap-4">
+                  <Button variant="outline" size="sm" className="border-white/20 hover:bg-white/10">View Profile</Button>
+                  <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-white">Contact</Button>
+                </div>
+              </div>
+           </div>
+         </div>
       </section>
 
       {/* Footer */}
@@ -251,7 +327,7 @@ export default function Home() {
               <ul className="space-y-4 text-sm text-muted-foreground">
                 <li><a href="#" className="hover:text-primary transition-colors">Browse Games</a></li>
                 <li><a href="#" className="hover:text-primary transition-colors">Tournaments</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Membership</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">Premium</a></li>
                 <li><a href="#" className="hover:text-primary transition-colors">Download App</a></li>
               </ul>
             </div>
