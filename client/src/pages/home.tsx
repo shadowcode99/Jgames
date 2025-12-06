@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Gamepad2, Trophy, Users, Zap, Play, ArrowRight, Star } from "lucide-react";
 import heroBg from "@assets/generated_images/cyberpunk_gaming_hero_background.png";
 import logoIcon from "@assets/generated_images/jgames_logo_icon.png";
+import cardGameImg from "@assets/generated_images/cyberpunk_card_game_art.png";
 
 // Mock data for games
 const games = [
@@ -40,6 +41,14 @@ const games = [
     rating: 4.6,
     image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800",
     tags: ["Retro", "Platformer"]
+  },
+  {
+    id: 5,
+    title: "Quantum Cards",
+    genre: "Card Game",
+    rating: 4.9,
+    image: cardGameImg,
+    tags: ["Strategy", "PVP"]
   }
 ];
 
@@ -137,8 +146,8 @@ export default function Home() {
                <span className="text-sm text-muted-foreground uppercase tracking-widest">Games Available</span>
              </div>
              <div className="flex flex-col items-center md:items-start">
-               <span className="text-4xl font-display font-bold text-primary">$10M</span>
-               <span className="text-sm text-muted-foreground uppercase tracking-widest">Prize Pool</span>
+               <span className="text-4xl font-display font-bold text-primary">24/7</span>
+               <span className="text-sm text-muted-foreground uppercase tracking-widest">Live Matches</span>
              </div>
              <div className="flex flex-col items-center md:items-start">
                <span className="text-4xl font-display font-bold text-white">0ms</span>
@@ -161,7 +170,7 @@ export default function Home() {
             <FeatureCard 
               icon={<Trophy className="h-10 w-10 text-secondary" />}
               title="Competitive Leagues"
-              description="Join daily tournaments and climb the global leaderboards for real cash prizes and exclusive gear."
+              description="Join daily tournaments and climb the global leaderboards for exclusive gear and status."
             />
             <FeatureCard 
               icon={<Users className="h-10 w-10 text-primary" />}
@@ -190,7 +199,7 @@ export default function Home() {
             </Button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6">
             {games.map((game, index) => (
               <GameCard key={game.id} game={game} index={index} />
             ))}
@@ -212,7 +221,7 @@ export default function Home() {
             <div className="relative z-10 p-12 md:p-24 text-center">
               <h2 className="text-4xl md:text-6xl font-display font-bold mb-6 text-white drop-shadow-lg">Ready to Level Up?</h2>
               <p className="text-gray-300 max-w-xl mx-auto mb-10 text-xl leading-relaxed">
-                Join JGames today and get exclusive access to beta releases, premium tournaments, and a starter pack worth $50.
+                Join JGames today and get exclusive access to beta releases, premium tournaments, and a starter pack.
               </p>
               <Button size="lg" className="bg-white text-black hover:bg-gray-200 font-bold h-14 px-12 text-lg rounded-full shadow-[0_0_30px_rgba(255,255,255,0.3)]">
                 Create Free Account
